@@ -273,7 +273,7 @@ export const universes: Universe[] = [
   { id: 'u1', name: 'Sacred Timeline', designation: 'Earth-616', heroes: ['Avengers', 'Fantastic Four', 'Spider-Man'], x: 50, y: 30, color: '#3b82f6', description: 'The prime MCU timeline and home of the Avengers.' },
   { id: 'u2', name: 'Fox X-Men Universe', designation: 'Earth-10005', heroes: ['Wolverine', 'Deadpool', 'X-Men'], x: 22, y: 62, color: '#ef4444', description: 'Home of the original X-Men and the Wolverine variant.' },
   { id: 'u3', name: 'Illuminati Reality', designation: 'Earth-838', heroes: ['Illuminati', 'Scarlet Witch (variant)'], x: 78, y: 62, color: '#a855f7', description: 'A reality governed by the Illuminati, visited by Doctor Strange.' },
-  { id: 'u4', name: 'TVA Void', designation: 'End of Time', heroes: ['Loki', 'Mobius', 'Sylvie'], x: 50, y: 82, color: '#22c55e', description: 'The Time Variance Authority and the loom of all timelines.' },
+  { id: 'u4', name: 'TVA Void', designation: 'End of Time', heroes: ['Loki', 'Mobius', 'Sylvie'], x: 50, y: 82, color: '#26af58', description: 'The Time Variance Authority and the loom of all timelines.' },
 ];
 
 export const quotes = [
