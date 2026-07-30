@@ -1,0 +1,185 @@
+/* eslint-disable tailwindcss/no-custom-classname */
+/* Tailwind CSS directives - necessary for the framework to work */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Pure black background like the official logo */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+    /* Primary = Doctor Doom green */
+    --primary: 142 76% 42%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    /* Accent = metallic silver */
+    --accent: 220 10% 68%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 142 76% 42%;
+    --chart-1: 142 76% 42%;
+    --chart-2: 220 10% 68%;
+    --chart-3: 142 60% 65%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 142 40% 28%;
+    --radius: 0.75rem;
+    /* Doom = vibrant green, Avengers = metallic silver */
+    --doom: 142 76% 42%;
+    --avengers: 220 10% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsl(var(--card) / 0.55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+  .glass-strong {
+    background: hsl(var(--card) / 0.80);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+  /* Green glow — Doctor Doom */
+  .text-glow-doom {
+    text-shadow:
+      0 0 12px hsl(var(--doom) / 0.8),
+      0 0 30px hsl(var(--doom) / 0.5),
+      0 0 60px hsl(var(--doom) / 0.25);
+  }
+  /* Silver/metallic glow — Avengers */
+  .text-glow-avengers {
+    text-shadow:
+      0 0 12px hsl(var(--avengers) / 0.7),
+      0 0 30px hsl(var(--avengers) / 0.4);
+  }
+  .glow-doom {
+    box-shadow:
+      0 0 20px hsl(var(--doom) / 0.5),
+      0 0 50px hsl(var(--doom) / 0.25),
+      0 0 90px hsl(var(--doom) / 0.1);
+  }
+  .glow-avengers {
+    box-shadow:
+      0 0 20px hsl(var(--avengers) / 0.4),
+      0 0 50px hsl(var(--avengers) / 0.2);
+  }
+  /* Deep black bg with subtle green top radial — matches the logo atmosphere */
+  .cinematic-gradient {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, hsl(var(--doom) / 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 30% at 50% 100%, hsl(var(--doom) / 0.06), transparent 60%),
+      hsl(var(--background));
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  /* Metallic silver text gradient (for "AVENGERS" heading) */
+  .text-metallic {
+    background: linear-gradient(
+      180deg,
+      hsl(220 12% 88%) 0%,
+      hsl(220 10% 68%) 40%,
+      hsl(220 8% 50%) 70%,
+      hsl(220 10% 62%) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Green gradient text (for "DOOMSDAY" heading) */
+  .text-doom-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(142 80% 65%) 0%,
+      hsl(142 76% 42%) 45%,
+      hsl(142 70% 28%) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+}
+
+@keyframes lightning-flash {
+  0%, 100% { opacity: 0; }
+  92% { opacity: 0; }
+  93% { opacity: 0.6; }
+  94% { opacity: 0.05; }
+  95% { opacity: 0.7; }
+  96% { opacity: 0; }
+}
+.animate-lightning {
+  animation: lightning-flash 8s ease-in-out infinite;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.5s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted) / 0.4) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--doom) / 0.5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--doom) / 0.85); }
+
+.section-anchor { scroll-margin-top: 90px; }
